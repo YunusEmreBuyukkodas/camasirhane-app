@@ -1,0 +1,86 @@
+[
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-hdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-hdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/drawable_ic_notification_laundry.xml.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/drawable/ic_notification_laundry.xml"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-xhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/drawable_ic_app_logo_new.png.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/drawable/ic_app_logo_new.png"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.yunus.camasirhane.app-debug-77:/mipmap-mdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.yunus.camasirhane.app-main-79:/mipmap-mdpi/ic_launcher_foreground.webp"
+    }
+]

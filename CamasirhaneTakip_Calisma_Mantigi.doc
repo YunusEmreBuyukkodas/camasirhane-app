@@ -1,0 +1,140 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset='utf-8'>
+<title>Çamaşırhane Takip Uygulaması - Detaylı Çalışma Mantığı (V3.2 Mimari)</title>
+<style>
+body { font-family: Calibri, sans-serif; font-size: 11pt; }
+h1 { color: #2E74B5; font-size: 18pt; }
+h2 { color: #2E74B5; border-bottom: 1px solid #ccc; padding-bottom: 5px; font-size: 14pt; margin-top: 20pt;}
+h3 { color: #1F4D78; font-size: 12pt; margin-top: 15pt;}
+ul, ol { margin-bottom: 15pt; }
+li { margin-bottom: 5pt; }
+p { margin-bottom: 10pt; line-height: 1.5; }
+hr { color: #ccc; margin-top: 20pt; margin-bottom: 20pt; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 15pt; }
+th { background-color: #2E74B5; color: white; padding: 8pt; text-align: left; border: 1px solid #ccc; }
+td { padding: 8pt; border: 1px solid #ccc; }
+tr:nth-child(even) { background-color: #f2f2f2; }
+code { background-color: #f0f0f0; padding: 2pt 4pt; font-family: Consolas, monospace; font-size: 10pt; }
+.status-badge { display: inline-block; padding: 2pt 8pt; border-radius: 4pt; font-weight: bold; font-size: 9pt; }
+.important-box { background-color: #fff4ce; border-left: 4px solid #f2c811; padding: 10px; margin-bottom: 15px;}
+</style>
+</head>
+<body>
+
+<h1>Çamaşırhane Takip Uygulaması - Detaylı Çalışma Mantığı (V3.2)</h1>
+<p>Bu doküman, yurdun fiziksel şartlarına (öğrenci unutkanlığı, çakışmalar, donanım optimizasyonu) tam uyumlu şekilde yenilenmiş Çamaşırhane Takip Uygulaması'nın detaylı çalışma prensiplerini ve teknik mimarisini açıklamaktadır.</p>
+
+<div class="important-box">
+<strong>ÖNEMLİ V3.2 GÜNCELLEMELERİ:</strong>
+<ul>
+    <li>15 Dakikalık Tampon (Buffer) Süre algoritması eklendi.</li>
+    <li>Şarj sömürüsünü bitiren Native Chronometer sayacına geçildi.</li>
+    <li>Uyku (Doze) moduna takılmayan AlarmManager bildirimleri entegre edildi.</li>
+    <li>Admin (Yönetici) rol altyapısı kuruldu ve şifrelerin Firestore'a yazılması engellendi.</li>
+    <li>Unutkan öğrencilere ve "No-show" (gelmeyenlere) karşı otonom çöp toplayıcı (Garbage Collection) devreye alındı.</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>1. Veritabanı (Firestore) Modeli</h2>
+
+<h3>1.1. Users (Kullanıcılar) Koleksiyonu</h3>
+<p>Öğrencilerin kayıt bilgileri tutulur. Güvenlik politikası gereği <strong>şifre veritabanına yazılmaz</strong>, Firebase Auth üzerinde barındırılır.</p>
+<table>
+<tr><th>Alan (Field)</th><th>Tip</th><th>Açıklama</th></tr>
+<tr><td>id</td><td>String</td><td>Firebase Auth UID (Benzersiz kimlik)</td></tr>
+<tr><td>name</td><td>String</td><td>Öğrencinin Adı Soyadı (Otomatik İlk Harf Büyük)</td></tr>
+<tr><td>roomNumber</td><td>String</td><td>Öğrencinin kaldığı oda numarası</td></tr>
+<tr><td>phoneNumber</td><td>String</td><td>Telefon numarası (Benzersiz login ID)</td></tr>
+<tr><td>email</td><td>String</td><td>E-posta adresi</td></tr>
+<tr><td>role</td><td>String</td><td>Kullanıcı yetkisi ("student" veya "admin")</td></tr>
+<tr><td>emailVerified / phoneVerified</td><td>Boolean</td><td>Doğrulama durumları</td></tr>
+</table>
+
+<h3>1.2. Reservations (Randevular/Kullanımlar) Koleksiyonu</h3>
+<p>Makinelerin hem ileri tarihli takvimli randevuları hem de anlık kullanımları (Immediate) aynı koleksiyonda, ancak farklı <code>status</code> ve <code>isImmediate</code> bayraklarıyla yönetilir.</p>
+<table>
+<tr><th>Alan (Field)</th><th>Tip</th><th>Açıklama</th></tr>
+<tr><td>id</td><td>String</td><td>Otomatik oluşturulan UUID</td></tr>
+<tr><td>machineId</td><td>Int</td><td>1-16 (Yıkama), 17-32 (Kurutma)</td></tr>
+<tr><td>userName / roomNumber / phoneNumber</td><td>String</td><td>İşlemi yapan öğrencinin bilgileri</td></tr>
+<tr><td>date</td><td>String</td><td>Tarih (YYYY-MM-DD formatında)</td></tr>
+<tr><td>startTime / endTime</td><td>String</td><td>Zaman sınırları (Örn: "10:30", "11:15")</td></tr>
+<tr><td>isImmediate</td><td>Boolean</td><td><strong>True:</strong> Anlık makine kullanımı. <strong>False:</strong> Takvimli randevu.</td></tr>
+<tr><td>status</td><td>String</td><td>Kritik durum bayrağı (active, completed, cancelled, finished vb.)</td></tr>
+<tr><td>startTimeMillis</td><td>Number</td><td>Kalan süre hesaplaması için anlık başlatma Unix zaman damgası</td></tr>
+<tr><td>durationMinutes</td><td>Number</td><td>Kullanıcının seçtiği saf kullanım süresi</td></tr>
+</table>
+
+<hr>
+
+<h2>2. Zaman Yönetimi ve Tampon Süre (Buffer)</h2>
+
+<p>Fiziksel dünyadaki gecikmeleri ve çamaşır çıkarma sürelerini sisteme adapte etmek için tampon süre uygulanır.</p>
+
+<h3>2.1. Anlık Kullanım Limitleri ve 15 Dk Payı</h3>
+<ul>
+    <li>Kullanıcı anlık başlatma yapmak istediğinde sadece <strong>10'un katı</strong> (0, 10, 20, 30 vb.) dakikaları seçebilir.</li>
+    <li>Minumum süre sınırları getirilmiştir: Yıkama için min <strong>40 Dk</strong>, Kurutma için min <strong>30 Dk</strong>.</li>
+    <li>Kullanıcı örneğin 40 dakika seçip başlattığında:
+        <ul>
+            <li><strong>Sayaç:</strong> Kullanıcının cihazında tam 40 dakikadan geriye sayar.</li>
+            <li><strong>Veritabanı:</strong> Firestore takvimine <code>durationMinutes = 40</code> ancak <code>endTime = 40 + 15 (Buffer) = 55 Dk sonra</code> olarak işlenir.</li>
+        </ul>
+    </li>
+    <li>Bu sayede çamaşırı yıkanan kişinin makineyi boşaltması için bir sonraki randevu alacak kişiyle arasına 15 dakikalık "koruma kalkanı" (Buffer) örülmüş olur.</li>
+</ul>
+
+<h3>2.2. Pre-Flight Çakışma Önleyici (Gelecek Randevu Kontrolü)</h3>
+<p>Kullanıcı makineyi anlık başlatmak istediğinde sistem, o makinede gelecekte bir randevu olup olmadığını kontrol eder. Eğer saat 12:00'da başka birinin randevusu varsa ve saat 11:00 ise; maksimum seçilebilecek süre (15 dk tampon payı düşülerek) <code>60 - 15 = 45 dakika</code> olarak hesaplanır ve kullanıcıyı kilitler.</p>
+
+<hr>
+
+<h2>3. Arka Plan Servisleri ve Batarya Optimizasyonu</h2>
+
+<h3>3.1. Geri Sayım Sayacı (LaundryTimerService)</h3>
+<p>Uygulama arka plandayken veya kapalıyken bile sayacın bataryayı sömürmeden stabil çalışması için Android OS gücü kullanılır:</p>
+<ul>
+    <li><strong>Native Chronometer:</strong> Eski CPU yorucu <code>delay(1000)</code> döngüsü silindi. Saniye hesaplaması <code>setUsesChronometer(true)</code> ile doğrudan Android çekirdeğine yaptırılıyor.</li>
+    <li><strong>Sonsuz Bildirim Olayı (Ongoing):</strong> Sayaç çalışırken bildirim ekrandan kaydırılarak silinemez. Sadece uygulama içinden veya bildirimdeki "Durdur" butonu ile iptal edilebilir.</li>
+    <li>Birden fazla makine kullanılıyorsa, sistem geri sayımı "ilk bitecek olan makineye" göre optimize eder.</li>
+</ul>
+
+<h3>3.2. AlarmManager (Tam Zamanında Uyandırma)</h3>
+<p>Randevu hatırlatmaları, derin uyku (Doze Mode) engeline takılan <code>WorkManager</code> yerine <code>AlarmManager (setExactAndAllowWhileIdle)</code> ile çalışır.</p>
+<ul>
+    <li>Randevuya tam <strong>15 Dakika Kala</strong> ("Geliyor musunuz?") ve <strong>Tam Randevu Saatinde</strong> (0 dk - "Başlat") olmak üzere yalnızca iki kesin bildirim atılır.</li>
+</ul>
+
+<hr>
+
+<h2>4. Oto-Temizlik ve Zombi Engelleme (Garbage Collection)</h2>
+
+<p>Sistem, makinelerin asılı (kilitli) kalmasını önlemek için arka planda (60 saniyede bir) otonom çalışır.</p>
+
+<ul>
+    <li><strong>Unutkan Öğrenci Engeli (Stale Finished):</strong> Makine bittikten (finished durumuna geçtikten) sonra kullanıcı gelip "Boşalt" butonuna basmazsa, üzerinden 15 dakika (Tampon süre) geçtiği an sistem makineyi zorla boş (<code>completed</code>) durumuna çeker.</li>
+    <li><strong>No-Show (Gelmeyen Öğrenci) Engeli:</strong> Öğrenci takvimden randevu aldı ancak saati geldiğinde makineyi başlatmadıysa; randevu başlangıç saatinden 15 dakika sonra sistem randevuyu "Katılınmadı" (<code>not_attended</code>) olarak işaretleyip makineyi sıradaki öğrencilere serbest bırakır.</li>
+</ul>
+
+<hr>
+
+<h2>5. Durum (Status) Akış Şeması</h2>
+
+<p>Bir randevu/kullanım döngüsü aşağıdaki <code>status</code> değerleriyle yaşar:</p>
+<ol>
+    <li><code>active</code>: Makine şuan çalışıyor veya randevu aktif olarak bekleniyor.</li>
+    <li><code>finished</code>: Anlık kullanım bitti, "Lütfen makineyi boşaltın" (Tampon süre devrede).</li>
+    <li><code>completed</code>: Kullanıcı çamaşırını aldı veya sistem 15 dk sonra otomatik olarak tamamladı. (Makine boş).</li>
+    <li><code>cancelled</code>: Kullanıcı kendi isteğiyle randevuyu veya çalışan makineyi iptal etti/durdurdu.</li>
+    <li><code>early_started</code>: Randevu saati gelmeden önce, kullanıcı makine başına gelip erken başlatma yaptı.</li>
+    <li><code>not_attended</code>: Kullanıcı randevusuna gelmedi (No-Show), sistem tarafından otonom iptal edildi.</li>
+</ol>
+
+<hr>
+<p style="text-align: center; color: #888;">Bu mimari doküman (V3.2), uygulamanın "Admin/Ticket (Arıza Bildirimi)" yetenekleri öncesi nihai optimize halini yansıtmaktadır.</p>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Çamaşırhane Takip</string>
+    <string name="app_name_launcher">Çamaşır Hane Takip</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_reservations">Randevularım</string>
+    <string name="nav_calendar">Takvim</string>
+    <string name="nav_logout">Çıkış</string>
+
+    <!-- Home Screen -->
+    <string name="home_hello_user">Merhaba, %1$s 👋</string>
+    <string name="home_today_appointments">Bugün Randevu</string>
+    <string name="home_total_machines">Toplam Makine</string>
+    <string name="home_available_slots">Müsait Slot</string>
+    <string name="home_washing_machines">Yıkama Makineleri</string>
+</resources>

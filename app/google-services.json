@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "683224732997",
+    "project_id": "camasirhanetakip",
+    "storage_bucket": "camasirhanetakip.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:683224732997:android:5632be174ca60c873b9a2c",
+        "android_client_info": {
+          "package_name": "com.yunus.camasirhane"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "683224732997-vc29notoqvcftlplmgaa17d5sqlh12de.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yunus.camasirhane",
+            "certificate_hash": "377043d13fe183065b45dbfaa407e04f27e5491a"
+          }
+        },
+        {
+          "client_id": "683224732997-3u5odcng72h14tovlqv0kc8hsar1oege.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPDriZPwuBGWrR2D4cWz_eMBLBGw_hBa0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "683224732997-3u5odcng72h14tovlqv0kc8hsar1oege.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

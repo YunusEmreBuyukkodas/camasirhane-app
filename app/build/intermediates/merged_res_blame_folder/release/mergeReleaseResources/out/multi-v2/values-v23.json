@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.yunus.camasirhane.app-mergeReleaseResources-72:/values-v23/values-v23.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\YunusEB\\.gradle\\caches\\8.14.4\\transforms\\d5668ce764ce1e003751de3e4e91c80b\\transformed\\work-runtime-2.10.0\\res\\values-v23\\values-v23.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,121",
+                        "endColumns": "65,62",
+                        "endOffsets": "116,179"
+                    }
+                }
+            ]
+        }
+    ]
+}

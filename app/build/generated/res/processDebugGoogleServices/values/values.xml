@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id" translatable="false">683224732997-3u5odcng72h14tovlqv0kc8hsar1oege.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">683224732997</string>
+    <string name="google_api_key" translatable="false">AIzaSyAPDriZPwuBGWrR2D4cWz_eMBLBGw_hBa0</string>
+    <string name="google_app_id" translatable="false">1:683224732997:android:5632be174ca60c873b9a2c</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAPDriZPwuBGWrR2D4cWz_eMBLBGw_hBa0</string>
+    <string name="google_storage_bucket" translatable="false">camasirhanetakip.firebasestorage.app</string>
+    <string name="project_id" translatable="false">camasirhanetakip</string>
+</resources>
